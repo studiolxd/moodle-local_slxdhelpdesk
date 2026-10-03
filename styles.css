@@ -7,3 +7,12 @@
     height: 1px;
     overflow: hidden;
 }
+
+/* Text fields and the query type list of the support form use the full width of the form column. */
+#page-local-slxdhelpdesk-index .mform .fitem input[type="text"].form-control,
+#page-local-slxdhelpdesk-index .mform .fitem input[type="email"].form-control,
+#page-local-slxdhelpdesk-index .mform .fitem select,
+#page-local-slxdhelpdesk-index .mform .fitem textarea.form-control {
+    width: 100%;
+    max-width: 100%;
+}
