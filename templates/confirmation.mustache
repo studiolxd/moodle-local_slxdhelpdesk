@@ -1,0 +1,39 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_slxdhelpdesk/confirmation
+
+    Confirmation shown after the ticket is created.
+
+    Context variables required for this template:
+    * ticketnumber - Number of the Zammad ticket.
+    * email - Email address that will receive the answers.
+    * continueurl - URL of the page the person came from.
+
+    Example context (json):
+    {
+        "ticketnumber": "31001",
+        "email": "person@example.com",
+        "continueurl": "https://moodle.example.com/"
+    }
+}}
+<div class="local-slxdhelpdesk-confirmation alert alert-success" role="status">
+    <h2 class="h4">{{#str}} confirmation_heading, local_slxdhelpdesk {{/str}}</h2>
+    <p>{{#str}} confirmation_number, local_slxdhelpdesk, {{ticketnumber}} {{/str}}</p>
+    <p class="mb-0">{{#str}} confirmation_email, local_slxdhelpdesk, {{email}} {{/str}}</p>
+</div>
+<p><a class="btn btn-primary" href="{{continueurl}}">{{#str}} backtosite, local_slxdhelpdesk {{/str}}</a></p>

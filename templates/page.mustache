@@ -1,0 +1,54 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_slxdhelpdesk/page
+
+    Support page with the request form.
+
+    Context variables required for this template:
+    * loggedin - Whether the person is logged in.
+    * error - Error message to show above the form (empty for none).
+    * showalternative - Whether to offer the support email as an alternative.
+    * hassupportemail - Whether the site has a support email.
+    * supportemail - Support email of the site.
+    * form - HTML of the form.
+
+    Example context (json):
+    {
+        "loggedin": false,
+        "error": "Your request could not be sent. Please try again in a few minutes.",
+        "showalternative": true,
+        "hassupportemail": true,
+        "supportemail": "support@example.com",
+        "form": "<form></form>"
+    }
+}}
+<div class="local-slxdhelpdesk">
+    <p>{{#str}} intro, local_slxdhelpdesk {{/str}}</p>
+    {{#loggedin}}
+        <p>{{#str}} intro_loggedin, local_slxdhelpdesk {{/str}}</p>
+    {{/loggedin}}
+    {{#error}}
+        <div class="alert alert-danger" role="alert">
+            <p class="mb-0">{{error}}</p>
+            {{#showalternative}}{{#hassupportemail}}
+                <p class="mb-0 mt-2">{{#str}} other_contact, local_slxdhelpdesk, {{supportemail}} {{/str}}</p>
+            {{/hassupportemail}}{{/showalternative}}
+        </div>
+    {{/error}}
+    {{{form}}}
+</div>

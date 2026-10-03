@@ -1,0 +1,9 @@
+/* Trap field of the support form: off-screen, so that only bots fill it in. */
+.local-slxdhelpdesk-hp {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}

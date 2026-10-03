@@ -1,0 +1,42 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_slxdhelpdesk/testconnection
+
+    Result of the connection test to Zammad.
+
+    Context variables required for this template:
+    * success - Whether the connection works.
+    * login - Zammad login of the token owner (on success).
+    * message - Error message (on failure).
+    * settingsurl - URL of the plugin settings.
+
+    Example context (json):
+    {
+        "success": true,
+        "login": "moodle-integration@example.com",
+        "message": "",
+        "settingsurl": "https://moodle.example.com/admin/settings.php?section=local_slxdhelpdesk"
+    }
+}}
+{{#success}}
+    <div class="alert alert-success" role="status">{{#str}} testconnection_ok, local_slxdhelpdesk, {{login}} {{/str}}</div>
+{{/success}}
+{{^success}}
+    <div class="alert alert-danger" role="alert">{{message}}</div>
+{{/success}}
+<p><a href="{{settingsurl}}">{{#str}} settings, local_slxdhelpdesk {{/str}}</a></p>
