@@ -45,8 +45,7 @@ class fileinput_element extends \HTML_QuickForm_input implements \templatable {
     private string $info = '';
 
     /** @var string HTML of the help button, set by {@see \MoodleQuickForm::addHelpButton()}. */
-    // phpcs:ignore moodle.NamingConventions.ValidVariableName.MemberNameUnderscore
-    public $_helpbutton = '';
+    public $_helpbutton = ''; // phpcs:ignore PSR2.Classes.PropertyDeclaration.Underscore
 
     /**
      * Constructor.

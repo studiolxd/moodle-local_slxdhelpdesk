@@ -51,15 +51,21 @@ final class support_form_test extends \advanced_testcase {
         $this->assertSame('image/png', support_form::detect_mimetype($png));
         $this->assertNull(support_form::validate_attachment($png, 1048576));
         $this->assertNull(support_form::validate_attachment($pdf, 1048576));
-        $this->assertSame(get_string('error_attachmenttype', 'local_slxdhelpdesk'),
-            support_form::validate_attachment($text, 1048576));
-        $this->assertSame(get_string('error_attachmenttype', 'local_slxdhelpdesk'),
-            support_form::validate_attachment($php, 1048576));
+        $this->assertSame(
+            get_string('error_attachmenttype', 'local_slxdhelpdesk'),
+            support_form::validate_attachment($text, 1048576)
+        );
+        $this->assertSame(
+            get_string('error_attachmenttype', 'local_slxdhelpdesk'),
+            support_form::validate_attachment($php, 1048576)
+        );
     }
 
     public function test_attachment_size(): void {
         $png = $this->file(file_get_contents(__DIR__ . '/fixtures/screenshot.png'));
-        $this->assertSame(get_string('error_attachmentsize', 'local_slxdhelpdesk', display_size(10)),
-            support_form::validate_attachment($png, 10));
+        $this->assertSame(
+            get_string('error_attachmentsize', 'local_slxdhelpdesk', display_size(10)),
+            support_form::validate_attachment($png, 10)
+        );
     }
 }

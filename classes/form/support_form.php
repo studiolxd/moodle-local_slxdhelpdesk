@@ -53,14 +53,22 @@ class support_form extends \moodleform {
             $mform->addElement('static', 'namestatic', get_string('name', 'local_slxdhelpdesk'), s(fullname($user)));
             $mform->addElement('static', 'emailstatic', get_string('email', 'local_slxdhelpdesk'), s($user->email));
         } else {
-            $mform->addElement('text', 'name', get_string('name', 'local_slxdhelpdesk'),
-                ['maxlength' => 100, 'size' => 40, 'autocomplete' => 'name']);
+            $mform->addElement(
+                'text',
+                'name',
+                get_string('name', 'local_slxdhelpdesk'),
+                ['maxlength' => 100, 'size' => 40, 'autocomplete' => 'name']
+            );
             $mform->setType('name', PARAM_TEXT);
             $mform->addRule('name', null, 'required', null, 'client');
             $mform->addRule('name', get_string('maximumchars', '', 100), 'maxlength', 100, 'client');
 
-            $mform->addElement('text', 'email', get_string('email', 'local_slxdhelpdesk'),
-                ['maxlength' => 100, 'size' => 40, 'autocomplete' => 'email', 'inputmode' => 'email']);
+            $mform->addElement(
+                'text',
+                'email',
+                get_string('email', 'local_slxdhelpdesk'),
+                ['maxlength' => 100, 'size' => 40, 'autocomplete' => 'email', 'inputmode' => 'email']
+            );
             $mform->setType('email', PARAM_RAW_TRIMMED);
             $mform->addRule('email', null, 'required', null, 'client');
             $mform->addHelpButton('email', 'email', 'local_slxdhelpdesk');
@@ -75,8 +83,12 @@ class support_form extends \moodleform {
         $mform->addRule('subject', null, 'required', null, 'client');
         $mform->addRule('subject', get_string('maximumchars', '', 255), 'maxlength', 255, 'client');
 
-        $mform->addElement('textarea', 'description', get_string('description', 'local_slxdhelpdesk'),
-            ['rows' => 8, 'cols' => 60]);
+        $mform->addElement(
+            'textarea',
+            'description',
+            get_string('description', 'local_slxdhelpdesk'),
+            ['rows' => 8, 'cols' => 60]
+        );
         $mform->setType('description', PARAM_TEXT);
         $mform->addRule('description', null, 'required', null, 'client');
 

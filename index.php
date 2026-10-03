@@ -93,8 +93,13 @@ if ($data = $form->get_data()) {
     } else if ($antispam->is_rate_limited($keys, $now)) {
         $error = 'error_ratelimit';
     } else {
-        $submission = submission::create($data, $user, $originurl ? $originurl->out(false) : '', $course,
-            core_useragent::get_user_agent_string() ?: '');
+        $submission = submission::create(
+            $data,
+            $user,
+            $originurl ? $originurl->out(false) : '',
+            $course,
+            core_useragent::get_user_agent_string() ?: ''
+        );
         $submission->attachment = $form->get_attachment();
         try {
             $number = helpdesk::from_config()->submit($submission);
