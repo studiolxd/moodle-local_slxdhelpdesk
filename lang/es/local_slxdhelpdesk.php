@@ -61,7 +61,7 @@ $string['mintime'] = 'Tiempo mínimo de rellenado (segundos)';
 $string['mintime_desc'] = 'Las consultas sin sesión enviadas en menos tiempo se rechazan por automáticas. Con 0 no se comprueba.';
 $string['name'] = 'Nombre y apellidos';
 $string['other_contact'] = 'También puedes escribir a <a href="mailto:{$a}">{$a}</a>.';
-$string['pagetitle'] = 'Soporte';
+$string['pagetitle'] = 'Contacto';
 $string['pluginname'] = 'Formulario de soporte (Zammad)';
 $string['privacy:metadata:zammad'] = 'El formulario de soporte envía la consulta al sistema de soporte Zammad que configura la administración del sitio, que la guarda como ticket. Moodle no conserva ninguna copia.';
 $string['privacy:metadata:zammad:attachment'] = 'El adjunto opcional (una imagen o un PDF).';

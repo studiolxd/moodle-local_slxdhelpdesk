@@ -61,7 +61,7 @@ $string['mintime'] = 'Minimum filling time (seconds)';
 $string['mintime_desc'] = 'Requests from people who are not logged in that are sent faster than this are rejected as automatic. 0 disables the check.';
 $string['name'] = 'Full name';
 $string['other_contact'] = 'You can also write to <a href="mailto:{$a}">{$a}</a>.';
-$string['pagetitle'] = 'Support';
+$string['pagetitle'] = 'Contact';
 $string['pluginname'] = 'Support form (Zammad)';
 $string['privacy:metadata:zammad'] = 'The support form sends the request to the Zammad help desk configured by the site administrator, which stores it as a ticket. Moodle does not keep a copy.';
 $string['privacy:metadata:zammad:attachment'] = 'The optional attachment (an image or a PDF file).';
