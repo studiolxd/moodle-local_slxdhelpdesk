@@ -58,6 +58,8 @@ $PAGE->set_url(new moodle_url('/local/slxdhelpdesk/index.php'));
 $PAGE->set_pagelayout('standard');
 $PAGE->set_title(get_string('pagetitle', 'local_slxdhelpdesk'));
 $PAGE->set_heading(get_string('pagetitle', 'local_slxdhelpdesk'));
+// The page is not in the navigation: add it to the breadcrumb ("Home » Support").
+$PAGE->navbar->add(get_string('pagetitle', 'local_slxdhelpdesk'), $PAGE->url);
 
 $supportemail = config::get_support_email();
 $alternative = ['supportemail' => $supportemail, 'hassupportemail' => $supportemail !== ''];

@@ -1,6 +1,6 @@
 # local_slxdhelpdesk — Formulario de soporte con tickets en Zammad
 
-Plugin local de Moodle (5.3 o superior, versión alfa 0.1.0) de Studio LXD, genérico para cualquier plataforma que atienda
+Plugin local de Moodle (5.3 o superior, versión alfa 0.1.1) de Studio LXD, genérico para cualquier plataforma que atienda
 su soporte con [Zammad](https://zammad.org). Añade una página «Soporte» con un formulario que crea un ticket en Zammad por
 su API REST, de servidor a servidor, y muestra el número de ticket. Las respuestas llegan por correo electrónico desde Zammad.
 
