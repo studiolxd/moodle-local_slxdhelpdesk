@@ -1,8 +1,7 @@
 # Moodle Plugin CI de local_slxdhelpdesk (Studio LXD).
 # Generado a partir de la plantilla de Studio LXD (basada en gha.dist.yml de moodle-plugin-ci 4).
 #
-# IMPORTANTE: `main` (Moodle 5.3 en desarrollo, hoy 5.3rc2) debe cambiarse por
-# MOODLE_503_STABLE en cuanto exista esa rama (5.3 sale ~05/10/2026).
+# Moodle 5.3 LTS (MOODLE_503_STABLE).
 # La matriz cubre solo Moodle 5.3 (mínimo soportado) con PHP 8.3 y 8.4, PostgreSQL y MariaDB.
 name: Moodle Plugin CI
 
@@ -39,11 +38,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Moodle 5.3 en desarrollo (cambiar `main` -> MOODLE_503_STABLE cuando exista).
-          - {php: '8.3', moodle-branch: 'main', database: pgsql}
-          - {php: '8.3', moodle-branch: 'main', database: mariadb}
-          - {php: '8.4', moodle-branch: 'main', database: pgsql}
-          - {php: '8.4', moodle-branch: 'main', database: mariadb}
+          # Moodle 5.3 LTS.
+          - {php: '8.3', moodle-branch: 'MOODLE_503_STABLE', database: pgsql}
+          - {php: '8.3', moodle-branch: 'MOODLE_503_STABLE', database: mariadb}
+          - {php: '8.4', moodle-branch: 'MOODLE_503_STABLE', database: pgsql}
+          - {php: '8.4', moodle-branch: 'MOODLE_503_STABLE', database: mariadb}
 
     steps:
       - name: Check out repository code
