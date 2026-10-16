@@ -70,6 +70,28 @@ class config {
     }
 
     /**
+     * Token used to read the tickets for the statistics: the reports token, or the form token if it is empty.
+     *
+     * @return string empty when there is no token at all
+     */
+    public static function get_stats_token(): string {
+        $token = trim((string) self::get('statstoken', ''));
+        return $token !== '' ? $token : trim((string) self::get('token', ''));
+    }
+
+    /**
+     * Whether the ticket statistics can be requested (URL and a token; the form does not have to be enabled).
+     *
+     * @return bool
+     */
+    public static function is_stats_ready(): bool {
+        if (self::get_simulation() !== '') {
+            return true;
+        }
+        return trim((string) self::get('zammadurl', '')) !== '' && self::get_stats_token() !== '';
+    }
+
+    /**
      * Simulated Zammad response ('success' or 'error'), honoured only on Behat test sites.
      *
      * @return string empty when Zammad must be called for real

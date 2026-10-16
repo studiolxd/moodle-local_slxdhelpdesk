@@ -17,7 +17,7 @@
 namespace local_slxdhelpdesk\local;
 
 /**
- * Client of the Zammad REST API, limited to what the support form needs.
+ * Client of the Zammad REST API, limited to what the support form and the ticket statistics need.
  *
  * @package    local_slxdhelpdesk
  * @copyright  2026 Studio LXD
@@ -57,6 +57,23 @@ class zammad_client {
         return new self(
             (string) config::get('zammadurl', ''),
             (string) config::get('token', ''),
+            new curl_transport((bool) config::get('verifytls', 1)),
+        );
+    }
+
+    /**
+     * Builds the client used for the ticket statistics, with the reports token (or the form token).
+     *
+     * @return self
+     */
+    public static function for_statistics(): self {
+        $simulation = config::get_simulation();
+        if ($simulation !== '') {
+            return new self('https://zammad.invalid', 'simulated', new simulated_transport($simulation === 'error'));
+        }
+        return new self(
+            (string) config::get('zammadurl', ''),
+            config::get_stats_token(),
             new curl_transport((bool) config::get('verifytls', 1)),
         );
     }
@@ -105,6 +122,50 @@ class zammad_client {
             throw new api_exception('ticket', $response['status']);
         }
         return $number;
+    }
+
+    /**
+     * The Zammad user that owns the token, with its group access (used to check read access).
+     *
+     * @return array user record as returned by /users/me
+     * @throws api_exception
+     */
+    public function get_me(): array {
+        $response = $this->transport->request('GET', $this->apiurl . '/users/me', $this->token);
+        return $this->decode($response, 'stats', [200]);
+    }
+
+    /**
+     * One page of the tickets the token can read, oldest first, with the names of state, priority and group.
+     *
+     * It reads the database through the REST index, not the search engine, so recent tickets are included.
+     *
+     * @param int $page page number, from 1
+     * @param int $perpage tickets per page (Zammad accepts up to 100)
+     * @return array[] tickets
+     * @throws api_exception
+     */
+    public function list_tickets(int $page, int $perpage = 100): array {
+        $url = $this->apiurl . '/tickets?expand=true&page=' . $page . '&per_page=' . $perpage;
+        $response = $this->transport->request('GET', $url, $this->token);
+        return array_values(array_filter($this->decode($response, 'stats', [200]), 'is_array'));
+    }
+
+    /**
+     * Ticket states with the name of their type (new, open, pending reminder, pending action, closed, merged...).
+     *
+     * @return string[] state name => state type name
+     * @throws api_exception
+     */
+    public function list_state_types(): array {
+        $response = $this->transport->request('GET', $this->apiurl . '/ticket_states?expand=true', $this->token);
+        $types = [];
+        foreach ($this->decode($response, 'stats', [200]) as $state) {
+            if (is_array($state) && isset($state['name'])) {
+                $types[(string) $state['name']] = (string) ($state['state_type'] ?? '');
+            }
+        }
+        return $types;
     }
 
     /**

@@ -32,6 +32,7 @@ $string['attachment_info'] = 'Image or PDF, up to {$a}.';
 $string['attribute'] = 'Query type attribute';
 $string['attribute_desc'] = 'Name of the Zammad ticket attribute that receives the query type. Leave empty not to send it.';
 $string['backtosite'] = 'Continue';
+$string['cachedef_ticketstats'] = 'Aggregated ticket statistics of a period';
 $string['confirmation_email'] = 'We will answer by email at <strong>{$a}</strong>. To add information, reply to the email you will receive.';
 $string['confirmation_heading'] = 'Your request has been sent';
 $string['confirmation_number'] = 'Ticket number: <strong>{$a}</strong>';
@@ -87,6 +88,8 @@ $string['ratelimit_desc'] = 'Maximum number of requests per hour from the same I
 $string['send'] = 'Send';
 $string['settings'] = 'Settings';
 $string['settings_intro'] = 'The support form is at <a href="{$a->formurl}">{$a->formurl}</a>. After saving the settings, <a href="{$a->testurl}">test the connection</a>.';
+$string['statstoken'] = 'Reports token';
+$string['statstoken_desc'] = 'Optional. Token of a Zammad user that can <strong>read</strong> the tickets (<code>ticket.agent</code> permission with <code>read</code> access to the groups), so that other plugins (for example, reports) get aggregated statistics: number of tickets, priorities, states, response and resolution times and SLA breaches. If empty, the API token is used, which usually can only create tickets.';
 $string['subject'] = 'Subject';
 $string['testconnection'] = 'Test the connection';
 $string['testconnection_failed'] = 'The connection failed (step: {$a->stage}, HTTP status: {$a->status}). Check the URL, the token and the network access from Moodle to Zammad.';

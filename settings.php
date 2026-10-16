@@ -68,6 +68,12 @@ if ($hassiteconfig) {
             get_string('token_desc', 'local_slxdhelpdesk'),
             ''
         ));
+        $settings->add(new admin_setting_configpasswordunmask(
+            'local_slxdhelpdesk/statstoken',
+            get_string('statstoken', 'local_slxdhelpdesk'),
+            get_string('statstoken_desc', 'local_slxdhelpdesk'),
+            ''
+        ));
         $settings->add(new admin_setting_configcheckbox(
             'local_slxdhelpdesk/verifytls',
             get_string('verifytls', 'local_slxdhelpdesk'),

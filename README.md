@@ -1,6 +1,6 @@
 # local_slxdhelpdesk — Formulario de soporte con tickets en Zammad
 
-Plugin local de Moodle (5.3 o superior, versión alfa 0.1.1) de Studio LXD, genérico para cualquier plataforma que atienda
+Plugin local de Moodle (5.3 o superior, versión alfa 0.2.0) de Studio LXD, genérico para cualquier plataforma que atienda
 su soporte con [Zammad](https://zammad.org). Añade una página «Soporte» con un formulario que crea un ticket en Zammad por
 su API REST, de servidor a servidor, y muestra el número de ticket. Las respuestas llegan por correo electrónico desde Zammad.
 
@@ -59,6 +59,7 @@ soporte del sitio» lleven a él.
 | Activar el formulario | `enabled` | no | Sin activar (o sin URL y token), la página muestra que no está disponible y el correo de soporte |
 | URL de Zammad | `zammadurl` | (vacío) | URL base, p. ej. `https://soporte.example.com` |
 | Token de API | `token` | (vacío) | Token del usuario técnico de Zammad (ver abajo) |
+| Token de consulta para estadísticas | `statstoken` | (vacío) | Opcional. Token de un usuario de Zammad con acceso de **lectura** a los tickets, para la API de estadísticas (ver abajo). Vacío: se usa `token` |
 | Verificar el certificado TLS | `verifytls` | sí | Desactivar solo en pruebas locales con certificados autofirmados |
 | Grupo | `group` | `Users` | Grupo de Zammad donde se crea el ticket (obligatorio al crearlo) |
 | Atributo del tipo de consulta | `attribute` | `tipo_consulta` | Atributo del ticket que recibe el tipo; vacío para no enviarlo |
@@ -102,6 +103,34 @@ Las peticiones usan la clase `curl` de Moodle con 5 s de espera de conexión y 3
 verificando el certificado TLS. Como la URL la fija la administración, no se aplica la lista de hosts bloqueados de cURL
 (Zammad suele estar en el mismo servidor o en una red privada).
 
+## API de estadísticas para otros plugins
+
+`\local_slxdhelpdesk\api` ofrece a otros plugins (por ejemplo, un informe) estadísticas **agregadas** de los tickets
+creados en un periodo, sin ningún dato de su contenido:
+
+```php
+if (\local_slxdhelpdesk\api::is_stats_configured()) {
+    $stats = \local_slxdhelpdesk\api::ticket_statistics($from, $to); // Lanza api_exception si falla.
+}
+```
+
+| Clave | Contenido |
+|---|---|
+| `total`, `open`, `closed` | Tickets creados en el periodo, abiertos y cerrados ahora (sin los fusionados ni los eliminados) |
+| `bystate`, `bypriority` | Tickets por estado y por prioridad (con los tiempos y los incumplimientos de cada prioridad) |
+| `firstresponse`, `resolution` | `n` y `avgminutes`: tickets medidos y media en minutos naturales (desde las fechas de creación, primera respuesta y cierre); `businessn` y `avgbusinessminutes`: media en minutos del calendario del SLA, como la calcula Zammad (`first_response_in_min`, `close_in_min`); `slan` y `breached`: tickets con SLA y cuántos se respondieron o cerraron fuera de plazo (`*_diff_in_min` negativo) |
+| `overdue` | Tickets abiertos cuyo próximo vencimiento del SLA (`escalation_at`) ya ha pasado |
+| `truncated` | Verdadero si se ha llegado al límite de 20 000 tickets leídos |
+
+Cómo se obtienen: `GET /api/v1/users/me` (comprueba que el token puede leer algún grupo; si no, error `nopermission`),
+`GET /api/v1/ticket_states?expand=true` (tipo de cada estado) y `GET /api/v1/tickets?expand=true&page=N&per_page=100`
+(lee la base de datos de Zammad, no Elasticsearch). El resultado se guarda 15 minutos en la caché `ticketstats`; un error,
+2 minutos, para que un Zammad caído no ralentice cada página.
+
+El usuario técnico del formulario **no** puede leer tickets. Para las estadísticas crea en Zammad otro usuario con un rol de
+`ticket.agent` y acceso **`read`** a los grupos (por ejemplo, el de consulta de solo lectura), genera su token y ponlo en
+`statstoken`.
+
 ## Datos que se envían a Zammad
 
 Nombre y apellidos, correo, tipo de consulta, asunto, descripción y adjunto. Con sesión, además: id y nombre de usuario de
@@ -123,7 +152,7 @@ horas de envío durante una hora.
 ## Pruebas e integración continua
 
 - **PHPUnit** (`tests/*_test.php`, con un transporte HTTP simulado en `tests/classes/fake_transport.php`): cuerpos de las
-  peticiones con y sin sesión, cliente de la API y sus errores, servicio y eventos, antispam, ajustes, adjuntos y privacidad.
+  peticiones con y sin sesión, cliente de la API y sus errores, estadísticas de tickets (`ticket_stats_test.php`), servicio y eventos, antispam, ajustes, adjuntos y privacidad.
 - **Behat** (`tests/behat/support_form.feature`, etiqueta `@local_slxdhelpdesk`): formulario sin sesión (con comprobación de
   accesibilidad axe) y con sesión, error de Zammad, validación y tiempo mínimo, y formulario desactivado. No llama a Zammad:
   el ajuste oculto `simulate` (`success` o `error`) simula el servidor y **solo se respeta en sitios de prueba de Behat**.
@@ -137,7 +166,9 @@ vendor/bin/behat --config <behat_dataroot>/behatrun/behat/behat.yml --tags @loca
 
 ## Limitaciones
 
-- El token solo puede crear: «Mis consultas» dentro de Moodle necesitaría otro diseño (por ejemplo, el portal del cliente de
+- Las estadísticas leen todos los tickets accesibles página a página (hasta 20 000) y filtran por fecha de creación en
+  Moodle: con volúmenes mucho mayores convendría usar el buscador o los informes de Zammad.
+- El token del formulario solo puede crear: «Mis consultas» dentro de Moodle necesitaría otro diseño (por ejemplo, el portal del cliente de
   Zammad).
 - Un solo adjunto por consulta.
 

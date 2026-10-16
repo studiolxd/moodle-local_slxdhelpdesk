@@ -33,4 +33,11 @@ $definitions = [
         'ttl' => 3600,
         'staticacceleration' => false,
     ],
+    // Aggregated ticket statistics of a period (no personal data), so that reports do not call Zammad every time.
+    'ticketstats' => [
+        'mode' => cache_store::MODE_APPLICATION,
+        'simplekeys' => true,
+        'simpledata' => true,
+        'ttl' => 900,
+    ],
 ];

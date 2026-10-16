@@ -44,7 +44,11 @@ class simulated_transport implements transport {
             return ['status' => 503, 'body' => '{"error":"Service unavailable"}'];
         }
         if (str_ends_with($url, '/users/me')) {
-            return ['status' => 200, 'body' => '{"id":1,"login":"simulated"}'];
+            return ['status' => 200, 'body' => '{"id":1,"login":"simulated","group_ids":{"1":["read"]}}'];
+        }
+        if (str_contains($url, '/tickets?') || str_contains($url, '/ticket_states?')) {
+            // No tickets: the statistics of a simulated server are empty.
+            return ['status' => 200, 'body' => '[]'];
         }
         if (str_ends_with($url, '/tickets')) {
             return ['status' => 201, 'body' => json_encode(['id' => 1, 'number' => self::TICKET_NUMBER])];

@@ -27,11 +27,11 @@ class api_exception extends \moodle_exception {
     /**
      * Constructor.
      *
-     * @param string $stage step that failed: 'connection', 'customer' or 'ticket'
+     * @param string $stage step that failed: 'connection', 'customer', 'ticket', 'stats' or 'nopermission'
      * @param int $status HTTP status (0 if the server could not be reached)
      */
     public function __construct(
-        /** @var string Step that failed: 'connection', 'customer' or 'ticket'. */
+        /** @var string Step that failed: 'connection', 'customer', 'ticket', 'stats' or 'nopermission'. */
         public readonly string $stage,
         /** @var int HTTP status (0 if the server could not be reached). */
         public readonly int $status,

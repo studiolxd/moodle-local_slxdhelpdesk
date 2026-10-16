@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_slxdhelpdesk';
-$plugin->version = 2026100400;
-$plugin->requires = 2026100200; // Moodle 5.3rc2; also valid for the stable 5.3 release.
+$plugin->version = 2026100401;
+$plugin->requires = 2026100500; // Moodle 5.3.
 $plugin->supported = [503, 503];
 $plugin->maturity = MATURITY_ALPHA;
-$plugin->release = '0.1.1';
+$plugin->release = '0.2.0';
