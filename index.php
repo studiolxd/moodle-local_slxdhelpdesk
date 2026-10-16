@@ -24,7 +24,17 @@
 
 // Login is optional: people who cannot log in must be able to ask for help.
 // phpcs:ignore moodle.Files.RequireLogin.Missing
-require('../../config.php');
+// Load Moodle config. __DIR__ resolves symlinks, so the standard
+// '../../config.php' breaks when this plugin dir is symlinked into
+// Moodle for development. Resolve config.php via the web document root
+// (the Moodle web root in both the legacy and 5.x `public/` layouts);
+// fall back to the relative path for CLI / non-symlinked installs.
+require(
+    (!empty($_SERVER['DOCUMENT_ROOT'])
+        && is_file(rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/config.php'))
+        ? rtrim($_SERVER['DOCUMENT_ROOT'], '/') . '/config.php'
+        : __DIR__ . '/../../config.php'
+);
 
 use local_slxdhelpdesk\form\support_form;
 use local_slxdhelpdesk\local\antispam;
