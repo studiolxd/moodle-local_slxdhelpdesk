@@ -22,6 +22,8 @@ use local_slxdhelpdesk\local\zammad_client;
 use local_slxdhelpdesk\tests\fake_transport;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(ticket_stats::class)]
+#[CoversClass(api::class)]
 /**
  * Tests for the aggregated ticket statistics and the internal API.
  *
@@ -31,8 +33,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers \local_slxdhelpdesk\local\ticket_stats
  * @covers \local_slxdhelpdesk\api
  */
-#[CoversClass(ticket_stats::class)]
-#[CoversClass(api::class)]
 final class ticket_stats_test extends \advanced_testcase {
     /** @var array User with read access. */
     private const ME = ['id' => 9, 'login' => 'reports', 'group_ids' => ['1' => ['read', 'overview']]];

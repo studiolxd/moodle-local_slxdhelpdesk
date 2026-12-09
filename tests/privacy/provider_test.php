@@ -21,6 +21,7 @@ use core_privacy\local\metadata\types\external_location;
 use core_privacy\tests\provider_testcase;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(provider::class)]
 /**
  * Tests for the privacy provider.
  *
@@ -29,7 +30,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_slxdhelpdesk\privacy\provider
  */
-#[CoversClass(provider::class)]
 final class provider_test extends provider_testcase {
     public function test_metadata_declares_zammad(): void {
         $items = provider::get_metadata(new collection('local_slxdhelpdesk'))->get_collection();

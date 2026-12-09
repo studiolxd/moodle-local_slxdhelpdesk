@@ -25,6 +25,9 @@ use local_slxdhelpdesk\local\zammad_client;
 use local_slxdhelpdesk\tests\fake_transport;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(helpdesk::class)]
+#[CoversClass(ticket_created::class)]
+#[CoversClass(ticket_failed::class)]
 /**
  * Tests for the service that sends the requests to Zammad and its events.
  *
@@ -35,9 +38,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers \local_slxdhelpdesk\event\ticket_created
  * @covers \local_slxdhelpdesk\event\ticket_failed
  */
-#[CoversClass(helpdesk::class)]
-#[CoversClass(ticket_created::class)]
-#[CoversClass(ticket_failed::class)]
 final class helpdesk_test extends \advanced_testcase {
     /**
      * A request from someone who is not logged in.

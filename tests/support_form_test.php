@@ -19,6 +19,7 @@ namespace local_slxdhelpdesk;
 use local_slxdhelpdesk\form\support_form;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(support_form::class)]
 /**
  * Tests for the checks of the attachment of the support form.
  *
@@ -27,7 +28,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_slxdhelpdesk\form\support_form
  */
-#[CoversClass(support_form::class)]
 final class support_form_test extends \advanced_testcase {
     /**
      * Writes a temporary file.

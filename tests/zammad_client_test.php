@@ -22,6 +22,8 @@ use local_slxdhelpdesk\tests\fake_transport;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+#[CoversClass(zammad_client::class)]
+#[CoversClass(api_exception::class)]
 /**
  * Tests for the Zammad API client, with a fake HTTP transport.
  *
@@ -31,8 +33,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * @covers \local_slxdhelpdesk\local\zammad_client
  * @covers \local_slxdhelpdesk\local\api_exception
  */
-#[CoversClass(zammad_client::class)]
-#[CoversClass(api_exception::class)]
 final class zammad_client_test extends \advanced_testcase {
     public function test_create_ticket(): void {
         $transport = new fake_transport([201, ['id' => 7, 'number' => '31007']]);

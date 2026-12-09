@@ -20,6 +20,8 @@ use local_slxdhelpdesk\local\payload_builder;
 use local_slxdhelpdesk\local\submission;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(payload_builder::class)]
+#[CoversClass(submission::class)]
 /**
  * Tests for the submission and the bodies of the Zammad requests.
  *
@@ -29,8 +31,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @covers \local_slxdhelpdesk\local\payload_builder
  * @covers \local_slxdhelpdesk\local\submission
  */
-#[CoversClass(payload_builder::class)]
-#[CoversClass(submission::class)]
 final class payload_builder_test extends \advanced_testcase {
     /**
      * Form data as sent by the form.

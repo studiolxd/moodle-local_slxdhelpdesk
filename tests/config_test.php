@@ -19,6 +19,7 @@ namespace local_slxdhelpdesk;
 use local_slxdhelpdesk\local\config;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(config::class)]
 /**
  * Tests for the access to the settings.
  *
@@ -27,7 +28,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_slxdhelpdesk\local\config
  */
-#[CoversClass(config::class)]
 final class config_test extends \advanced_testcase {
     public function test_default_query_types(): void {
         $this->assertSame([

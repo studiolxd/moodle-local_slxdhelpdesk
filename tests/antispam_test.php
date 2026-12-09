@@ -19,6 +19,7 @@ namespace local_slxdhelpdesk;
 use local_slxdhelpdesk\local\antispam;
 use PHPUnit\Framework\Attributes\CoversClass;
 
+#[CoversClass(antispam::class)]
 /**
  * Tests for the anti-spam checks.
  *
@@ -27,7 +28,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_slxdhelpdesk\local\antispam
  */
-#[CoversClass(antispam::class)]
 final class antispam_test extends \advanced_testcase {
     public function test_honeypot(): void {
         $this->assertFalse(antispam::is_honeypot_filled(''));
