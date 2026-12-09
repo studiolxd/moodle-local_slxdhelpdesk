@@ -1,6 +1,6 @@
 # local_slxdhelpdesk — Formulario de soporte con tickets en Zammad
 
-Plugin local de Moodle (5.3 o superior, versión alfa 0.2.0) de Studio LXD, genérico para cualquier plataforma que atienda
+Plugin local de Moodle (4.5 a 5.3, versión alfa 0.3.0) de Studio LXD, genérico para cualquier plataforma que atienda
 su soporte con [Zammad](https://zammad.org). Añade una página «Soporte» con un formulario que crea un ticket en Zammad por
 su API REST, de servidor a servidor, y muestra el número de ticket. Las respuestas llegan por correo electrónico desde Zammad.
 
@@ -39,14 +39,14 @@ soporte del sitio» lleven a él.
 
 ## Requisitos
 
-- Moodle 5.3 o superior (`$plugin->requires = 2026100200`, `$plugin->supported = [503, 503]`).
-- PHP 8.3 o superior, con las extensiones `curl` y `fileinfo`.
+- Moodle 4.5 a 5.3 (`requires = 2024100700`, `supported = [405, 503]`).
+- PHP 8.1 o superior (el mínimo que exija la versión de Moodle), con las extensiones `curl` y `fileinfo`.
 - Un servidor Zammad (probado con 7.2) accesible desde el servidor de Moodle.
 - Sin dependencias de otros plugins.
 
 ## Instalación
 
-1. Copiar la carpeta a `public/local/slxdhelpdesk`.
+1. Copiar la carpeta a `local/slxdhelpdesk` (en Moodle 5.1 o superior, `public/local/slxdhelpdesk`).
 2. Ejecutar `admin/cli/upgrade.php` (o *Administración del sitio → Notificaciones*).
 3. Configurar el plugin y pulsar **Probar la conexión**.
 
@@ -157,7 +157,7 @@ horas de envío durante una hora.
   accesibilidad axe) y con sesión, error de Zammad, validación y tiempo mínimo, y formulario desactivado. No llama a Zammad:
   el ajuste oculto `simulate` (`success` o `error`) simula el servidor y **solo se respeta en sitios de prueba de Behat**.
 - **GitHub Actions** (`.github/workflows/ci.yml`): `moodle-plugin-ci` (phplint, phpmd, phpcs, phpdoc, validate, savepoints,
-  mustache, grunt, PHPUnit y Behat) sobre Moodle 5.3 (`main` hasta que exista `MOODLE_503_STABLE`).
+  mustache, grunt, PHPUnit y Behat) sobre Moodle 4.5, 5.1, 5.2 y 5.3 (PHP 8.1 a 8.4, PostgreSQL 17 y MariaDB 11.4).
 
 ```sh
 vendor/bin/phpunit --testsuite local_slxdhelpdesk_testsuite

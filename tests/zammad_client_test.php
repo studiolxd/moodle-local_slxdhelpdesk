@@ -91,6 +91,7 @@ final class zammad_client_test extends \advanced_testcase {
      * @param array $response response of the fake server
      * @param string $stage expected step
      * @param int $status expected status
+     * @dataProvider api_errors_provider
      */
     #[DataProvider('api_errors_provider')]
     public function test_api_errors(string $call, array $response, string $stage, int $status): void {
